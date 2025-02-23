@@ -66,6 +66,6 @@ Démarrer le conteneur == docker run -p80:80 --name servtest nginx
 
 Vérifier sur le navigateur si on arrive bien a voir la page nginx
 
-![image](https://github.com/user-attachments/assets/3dfe6b3b-d1fd-40ac-806a-7eb4405d91e0)
+![image](https://github.com/user-attachments/assets/826e9c1c-d7f9-4cae-b73b-b26a9b165679)
 
 
