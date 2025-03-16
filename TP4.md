@@ -20,7 +20,7 @@ Quelle structure allez-vous donner au repository et au wiki ?
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
 
-/ 
+[/ ](http://m1-8.ephec-ti.be/)
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
