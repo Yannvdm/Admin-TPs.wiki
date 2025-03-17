@@ -135,13 +135,13 @@ tail -f /var/log/named/bind.log
 
 ### Dockerfile
 
-```[Dockerfile](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/Dockerfile)
-```
+[Dockerfile](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/Dockerfile)
+
 
 ### Validation de l’image
 
-```[Docker-compose.yml](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/docker-compose.yml)
-```
+[Docker-compose.yml](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/docker-compose.yml)
+
 
 ---
 
