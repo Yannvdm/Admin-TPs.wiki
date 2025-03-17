@@ -26,11 +26,11 @@ Voici la structure des répertoires utilisée pour l'organisation du VPS :
 #### Structure du repository
 
 ```bash
-/repository-root/
-│-- /config/          # Contient les fichiers de configuration
-│-- /zones/           # Contient les fichiers de zone
-│-- /docker/          # Contient le Dockerfile et les scripts liés
-│-- README.md         # Documentation principale
+/[TP4](https://github.com/Yannvdm/Admin-TPs/tree/main/TP4)/
+│-- /[config_file](https://github.com/Yannvdm/Admin-TPs/tree/main/TP4/config_file)/          # Contient les fichiers de configuration
+│-- /[Dockerfile](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/Dockerfile)/           # Contient les fichiers de zone
+│-- /[docker-compose.yml](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/docker-compose.yml)/          # Contient le Dockerfile et les scripts liés
+/[README.md](https://github.com/Yannvdm/Admin-TPs/blob/main/README.md)        # Documentation principale
 ```
 
 #### Structure du Wiki
@@ -40,9 +40,10 @@ Voici la structure des répertoires utilisée pour l'organisation du VPS :
 - **Configuration** : Explication des fichiers de configuration
 - **Validation et tests** : Méthodes pour tester et valider la configuration
 
-### Méthode de configuration
+### Nom de domaine 
+m1-8.ephec-ti.be
 
-Nous utilisons **Git** pour gérer les configurations avec une branche principale et des branches spécifiques pour chaque mise à jour.
+
 
 ---
 
