@@ -172,18 +172,14 @@ m1-8.ephec-ti.be.    IN  NS  ns2.m1-8.ephec-ti.be.
 - **Accessibilité des serveurs DNS** : Vérifie que le serveur répond bien
 - **Délégation correcte** : Assure que la zone parente reconnaît la délégation
 
-### Bilan et améliorations
+### Bilan du TP 
 
-Nous avons corrigé :
+- **Installation de Bind** sur le VPS avec une organisation claire des répertoires.
+- **Configuration du serveur autoritaire** : désactivation de la récursion et définition des zones sans erreurs.
+- **Validation** avec `named-checkconf`, `named-checkzone`, et `dig` confirmant une configuration correcte.
+- **Délégation de la zone** réussie avec les enregistrements NS correctement configurés.
+- **Tests Zonemaster** validant la zone, l'accessibilité et la délégation.
 
-- Des erreurs dans le fichier de zone
-- Une mauvaise configuration des logs
-- Ajouté des enregistrements manquants
-
-**Avant et après corrections :**
-
-![Avant corrections](chemin/vers/image_avant.png)  
-![Après corrections](chemin/vers/image_apres.png)
-
+Tout fonctionne correctement avec une configuration sécurisée et validée.
 
 
