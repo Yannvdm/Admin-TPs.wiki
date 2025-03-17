@@ -27,10 +27,12 @@ Voici la structure des répertoires utilisée pour l'organisation du VPS :
 
 ```bash
 /[TP4](https://github.com/Yannvdm/Admin-TPs/tree/main/TP4)/
-│-- /[config_file](https://github.com/Yannvdm/Admin-TPs/tree/main/TP4/config_file)/          # Contient les fichiers de configuration
-│-- /[Dockerfile](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/Dockerfile)/           # Contient les fichiers de zone
-│-- /[docker-compose.yml](https://github.com/Yannvdm/Admin-TPs/blob/main/TP4/docker-compose.yml)/          # Contient le Dockerfile et les scripts liés
-/[README.md](https://github.com/Yannvdm/Admin-TPs/blob/main/README.md)        # Documentation principale
+│-- /config_file  # Contient les fichiers de configuration
+|--|--/ m1-8.zone
+|--|--/ named.conf    
+│-- /Dockerfile           # Contient les fichiers de zone
+│-- /docker-compose.yml         # Contient le Dockerfile et les scripts liés
+/README.md     # Documentation principale
 ```
 
 #### Structure du Wiki
