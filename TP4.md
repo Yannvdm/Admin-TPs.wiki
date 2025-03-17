@@ -1,194 +1,60 @@
-## TP4 : Mise en place et sécurisation du DNS public
+# # TP4 : Mise en place et sécurisation du DNS public
 
-**Noms des auteurs** : [Votre Nom]  
-**Date de réalisation** : [Date]
+Noms des auteurs : Brico Nathan, Devis Xavier, Vandermeulen Yann Date de réalisation : 16/03/2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
-## 1.1 Mise en place de l'environnement de travail
 
-### Organisation du VPS
+### Mise en place de l'environnement de travail.  
 
-#### Hiérarchie de répertoires
+**Organisation du VPS**
 
-Voici la structure des répertoires utilisée pour l'organisation du VPS :
+Quelle sera votre hiérarchie de répertoires?  
 
-```bash
-/var/named/            # Contient les fichiers de zone
-/etc/named/            # Configuration de Bind
-/etc/named.conf        # Fichier principal de configuration
-/var/log/named/        # Logs du serveur DNS
-/scripts/              # Scripts pour la gestion et l'automatisation
-```
+**Votre repository Github et son Wiki**
 
-### Repository GitHub et son Wiki
+Quelle structure allez-vous donner au repository et au wiki ?  
 
-#### Structure du repository
+**Méthode de configuration**
 
-```bash
-/repository-root/
-│-- /config/          # Contient les fichiers de configuration
-│-- /zones/           # Contient les fichiers de zone
-│-- /docker/          # Contient le Dockerfile et les scripts liés
-│-- README.md         # Documentation principale
-```
+Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
+### Nom de domaine 
 
-#### Structure du Wiki
-
-- **Introduction** : Présentation du projet et objectifs
-- **Installation** : Étapes pour installer et configurer Bind
-- **Configuration** : Explication des fichiers de configuration
-- **Validation et tests** : Méthodes pour tester et valider la configuration
-
-### Méthode de configuration
-
-Nous utilisons **Git** pour gérer les configurations avec une branche principale et des branches spécifiques pour chaque mise à jour.
-
----
-
+[http://m1-8.ephec-ti.be/](http://m1-8.ephec-ti.be/)
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
 
-#### Observations et conclusions
+Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+### 1.2.2. Configuration du mode autoritaire 
 
-Lors du premier test, nous observons que Bind démarre avec une configuration par défaut :
+- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+- Pourquoi interdit-on la récursion ? 
+- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
-- Il fonctionne en mode récursif
-- Il n’a pas de zones définies
-- Les logs par défaut sont actifs
 
-Nous concluons que nous devons désactiver la récursion et définir nos zones autoritaires.
+Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
-### 1.2.2 Configuration du mode autoritaire
+Faites le bilan de la validation : 
+- Quelles commandes avez-vous utilisées? 
+- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
-#### Instructions utilisées pour chaque fonctionnalité
-
-- **Définition de la zone** :
-
-```bash
-zone "m1-8.ephec-ti.be" IN {
-    type master;
-    file "/var/named/m1-8.ephec-ti.be.zone";
-};
-```
-
-- **Désactivation de la récursion** :
-
-```bash
-recursion no;
-```
-
-- **Configuration des logs** :
-
-```bash
-logging {
-    channel default_log {
-        file "/var/log/named/bind.log";
-        severity info;
-    };
-    category default {
-        default_log;
-    };
-};
-```
-
-#### Justification de l'interdiction de la récursion
-
-Un serveur autoritaire ne doit pas effectuer de requêtes récursives pour éviter les abus et les attaques DDoS.
-
-#### Faut-il configurer une zone inverse ?
-
-Oui, si nous souhaitons une résolution inverse des adresses IP associées à notre domaine.
-
-### Fichiers de configuration
-
-- **named.conf** : [Lien vers le fichier GitHub]
-- **Fichier de zone** : [Lien vers le fichier GitHub]
-
-### Validation et bilan
-
-#### Commandes utilisées
-
-```bash
-named-checkconf
-named-checkzone m1-8.ephec-ti.be /var/named/m1-8.ephec-ti.be.zone
-dig @localhost m1-8.ephec-ti.be
-```
-
-#### Résultats et conclusions
-
-- La configuration est valide.
-- Le serveur répond aux requêtes sur la zone configurée.
-
-#### Configuration des logs
-
-Les logs sont stockés dans `/var/log/named/bind.log` et sont accessibles avec :
-
-```bash
-tail -f /var/log/named/bind.log
-```
-
----
-
-## 1.2.3. Construction d'une image pour le serveur autoritaire
-
-### Dockerfile
-
-```Dockerfile
-FROM ubuntu:latest
-RUN apt update && apt install -y bind9
-COPY named.conf /etc/bind/
-COPY zones/ /var/named/
-CMD ["named", "-g"]
-```
-
-### Validation de l’image
-
-```bash
-docker build -t bind-server .
-docker run -d --name bind-container bind-server
-```
-
----
-
+- Documentez votre Dockerfile. 
+- Comment avez-vous validé votre image ? 
 ## 1.3. Délégation de la zone
 
-### Resource Records à transférer
-
-```bash
-m1-8.ephec-ti.be.    IN  NS  ns1.m1-8.ephec-ti.be.
-m1-8.ephec-ti.be.    IN  NS  ns2.m1-8.ephec-ti.be.
-```
-
-### Preuve de la délégation (screenshot)
-
-![Screenshot de la délégation](chemin/vers/image.png)
-
----
+- Indiquez ici les deux Resource Records à transférer à la zone parente
+- Montrez via des screenshots que la délégation fonctionne.  
 
 ## 1.4. Validation du serveur autoritaire
 
-### Validation avec Zonemaster
+- Indiquez le screenshot avec l'état de validation Zonemaster
+- Expliquez avec vos mots ce que signifie chaque test
+- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
 
-![Screenshot Zonemaster](chemin/vers/image.png)
 
-### Explication des tests Zonemaster
 
-- **Syntaxe des enregistrements** : Vérifie que la zone est correcte
-- **Accessibilité des serveurs DNS** : Vérifie que le serveur répond bien
-- **Délégation correcte** : Assure que la zone parente reconnaît la délégation
 
-### Bilan et améliorations
-
-Nous avons corrigé :
-
-- Des erreurs dans le fichier de zone
-- Une mauvaise configuration des logs
-- Ajouté des enregistrements manquants
-
-**Avant et après corrections :**
-
-![Avant corrections](chemin/vers/image_avant.png)  
-![Après corrections](chemin/vers/image_apres.png)
 
