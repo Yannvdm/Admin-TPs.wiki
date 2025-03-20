@@ -167,7 +167,8 @@ m1-8.ephec-ti.be.    IN  NS  ns2.m1-8.ephec-ti.be.
 
 ### Validation avec Zonemaster
 
-![Screenshot Zonemaster](chemin/vers/image.png)
+![image](https://github.com/user-attachments/assets/1bc983a1-6a43-47f1-af44-08772ae93f92)
+![image](https://github.com/user-attachments/assets/1b8bf4d7-bbe7-4e3d-90c3-c3a3147d0e79)
 
 ### Explication des tests Zonemaster
 
