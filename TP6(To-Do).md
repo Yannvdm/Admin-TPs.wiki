@@ -1,12 +1,3 @@
----
-layout: default
-title: "TP6 : Sécurisation du service web public"
-parent: Index des TPs
-nav_exclude: false
-has_children: false
-nav_order: 6
-modifié le: 2024-03-14
----
 # TP6 : Sécurisation du service web public
 
 # 2. Sécurisation serveur
