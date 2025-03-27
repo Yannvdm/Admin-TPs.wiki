@@ -10,7 +10,7 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
 - Etablissez une procédure de validation de l'isolation de la base de données.  
-https://github.com/Yannvdm/Admin-TPs/blob/main/img/compose.png
+[https://github.com/Yannvdm/Admin-TPs/blob/main/img/compose.png]
 
 les subnet ont ete créer et les differents container sont limité sur leur reseaux
 
