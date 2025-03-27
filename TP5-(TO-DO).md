@@ -69,69 +69,92 @@ Vérification du fonctionnement du site blog :
 ### Script PHP
 
 
-- Documentez la mise en oeuvre de votre site web dynamique.
- Création du fichier PHP pour interroger la base de données
-Dans /var/www/html/products.php
-- Rédigez une procédure de validation et les scenarii qu'elle comporte. && Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
-  1. Vérification des conteneurs
+# Mise en œuvre du site web dynamique
+
+## Création du fichier PHP pour interroger la base de données
+
+Dans `/var/www/html/products.php`
+
+## 📌 Procédure de validation et scénarios
+
+### 1️⃣ Vérification des conteneurs
 ![image](https://github.com/user-attachments/assets/53f57a91-3ca8-498e-a132-c098a4108abe)
+Exécuter `docker ps` et s'assurer que **MariaDB, PHP, et Nginx** tournent.
 
-Exécuter docker ps et s'assurer que MariaDB, PHP, et Nginx tournent.
-🔹 2. Connexion à la base de données
+### 2️⃣ Connexion à la base de données
+Accéder à MariaDB avec :
+```bash
+docker exec -it mariadb mariadb -u root -p
+```
+Vérifier que la base de données et les tables existent.
 
-Accéder à MariaDB (docker exec -it mariadb mariadb -u root -p) et vérifier que la base de données et les tables existent.
-🔹 3. Accès au site web
+### 3️⃣ Accès au site web
+Ouvrir `http://www.m1-8.ephec-ti.be/products.php` et vérifier que la liste des produits s'affiche sans erreur.
 
-Ouvrir http://www.m1-8.ephec-ti.be/products.php et vérifier que la liste des produits s'affiche sans erreur.
-🔹 4. Vérification des logs
+### 4️⃣ Vérification des logs
+Consulter les logs pour détecter d'éventuelles erreurs :
+```bash
+docker logs nginx
+docker logs php
+docker logs mariadb
+```
 
-Consulter les logs (docker logs nginx/php/mariadb) pour détecter d'éventuelles erreurs.
-🔹 5. Test du redémarrage
+### 5️⃣ Test du redémarrage
+Redémarrer les services avec :
+```bash
+docker-compose down && docker-compose up -d
+```
+Vérifier que tout fonctionne toujours après le redémarrage.
 
-Redémarrer les services (docker-compose down && docker-compose up -d) et s'assurer que tout fonctionne toujours.
+---
 
-
-- Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+## 📌 Déploiement Docker Compose
 ![image](https://github.com/user-attachments/assets/8cdba730-5e15-4be7-af7f-85bef34ee5d7)
-Ce fichier docker-compose.yml définit un déploiement multi-conteneurs avec trois services :
 
-Nginx (web)
-PHP (php)
-MariaDB (mariadb)
+Le fichier `docker-compose.yml` définit un déploiement multi-conteneurs avec trois services :
+
+- **Nginx (web)**
+- **PHP (php)**
+- **MariaDB (mariadb)**
+
 Il utilise aussi deux réseaux Docker :
+- **dmz** pour les communications entre Nginx et PHP.
+- **db_net** pour les communications entre PHP et MariaDB.
 
-dmz pour les communications entre Nginx et PHP.
-db_net pour les communications entre PHP et MariaDB.
-📌 Explication des services
-1️⃣ Service Web (Nginx)
-Construit à partir d'une image personnalisée (build: nginx).
-Conteneur nommé web.
-Expose les ports 80 (HTTP) et 443 (HTTPS).
-Monte des volumes :
-nginx.conf → Configuration du serveur.
-/var/www/html → Fichiers du site.
-letsencrypt → Certificats SSL.
-Redémarre automatiquement (restart: unless-stopped).
-Se connecte au réseau dmz.
-2️⃣ Service PHP
-Construit à partir d'une image personnalisée (build: php).
-Conteneur nommé php.
-Charge un fichier d’environnement (env_file: db.env).
-Monte un volume contenant le code source (/var/www/html).
-Se connecte aux réseaux dmz et db_net (il doit communiquer avec Nginx et MariaDB).
-Redémarre automatiquement (restart: unless-stopped).
-3️⃣ Service MariaDB (Base de données)
-Utilise l’image officielle mariadb:11.1.
-Conteneur nommé mariadb.
-Charge un fichier d’environnement (env_file: ./db/root.env).
-Monte plusieurs volumes :
-./sql/ → Scripts SQL pour initialiser la base.
-mariadb_data → Stockage persistant des données (/var/lib/mysql).
-my-resolve.cnf → Configuration personnalisée de MySQL.
-Se connecte au réseau db_net (sécurise l'accès uniquement aux services nécessaires).
-Redémarre automatiquement (restart: unless-stopped).
-📌 Gestion des Volumes
-mariadb_data → Volume persistant pour stocker la base de données (même après un redémarrage des conteneurs).
+### 📌 Explication des services
+
+#### 1️⃣ Service Web (Nginx)
+- Construit à partir d'une image personnalisée (`build: nginx`).
+- Conteneur nommé `web`.
+- Expose les ports **80 (HTTP)** et **443 (HTTPS)**.
+- Monte des volumes :
+  - `nginx.conf` → Configuration du serveur.
+  - `/var/www/html` → Fichiers du site.
+  - `letsencrypt` → Certificats SSL.
+- Redémarrage automatique (`restart: unless-stopped`).
+- Se connecte au réseau `dmz`.
+
+#### 2️⃣ Service PHP
+- Construit à partir d'une image personnalisée (`build: php`).
+- Conteneur nommé `php`.
+- Charge un fichier d’environnement (`env_file: db.env`).
+- Monte un volume contenant le code source (`/var/www/html`).
+- Se connecte aux réseaux `dmz` et `db_net` (il doit communiquer avec Nginx et MariaDB).
+- Redémarrage automatique (`restart: unless-stopped`).
+
+#### 3️⃣ Service MariaDB (Base de données)
+- Utilise l’image officielle `mariadb:11.1`.
+- Conteneur nommé `mariadb`.
+- Charge un fichier d’environnement (`env_file: ./db/root.env`).
+- Monte plusieurs volumes :
+  - `./sql/` → Scripts SQL pour initialiser la base.
+  - `mariadb_data` → Stockage persistant des données (`/var/lib/mysql`).
+  - `my-resolve.cnf` → Configuration personnalisée de MySQL.
+- Se connecte au réseau `db_net` (sécurise l'accès uniquement aux services nécessaires).
+- Redémarrage automatique (`restart: unless-stopped`).
+
+### 📌 Gestion des Volumes
+- **mariadb_data** → Volume persistant pour stocker la base de données (même après un redémarrage des conteneurs).
 
 
 
