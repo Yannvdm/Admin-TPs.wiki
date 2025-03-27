@@ -48,6 +48,7 @@ creation d'un user "wt-user" avec son propre password.
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
 
+
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
 Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
@@ -64,7 +65,7 @@ Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtu
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
 >5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
 
-
+![ngninx](https://github.com/Yannvdm/Admin-TPs/blob/main/img/nginx.png)
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
