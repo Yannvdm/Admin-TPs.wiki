@@ -38,6 +38,8 @@ creation d'un user "wt-user" avec son propre password.
 
  - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
 
+![certif](https://github.com/Yannvdm/Admin-TPs/blob/main/img/certif%3Bpng.png)
+
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
 
