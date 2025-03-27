@@ -20,7 +20,7 @@ les subnet ont ete créer et les differents container sont limité sur leur rese
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
 
 creation d'un user "wt-user" avec son propre password.
-
+![user](https://github.com/Yannvdm/Admin-TPs/blob/main/img/dbenv.png)
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
