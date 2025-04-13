@@ -38,10 +38,13 @@ root@mail:/etc/opendkim# tail -f /var/log/mail.log | grep opendkim
 
 ## Description du système
 
-- OS/Base Docker :  Debian (image docker-mailserver)
-- Logistique DKIM : MXToolbox, DKIM Validator, OpenDKIM 2.11.0
-- Volume DKIM : Monté dans `./config/opendkim/` sur le VPS
-- Editeurs utilisés : nano, cat
+## Configuration du système
+
+- **Système hôte / Base Docker** : Utilisation de l'image `docker-mailserver` basée sur Debian  
+- **Outils pour la gestion de DKIM** : MXToolbox, DKIM Validator, OpenDKIM version 2.11.0  
+- **Emplacement des clés DKIM** : Le volume est monté dans le répertoire `./config/opendkim/` sur le VPS  
+- **Éditeurs employés** : nano et cat
+
 ## Les étapes pour reproduire le bug
 
 1. Déployer une instance OpenDKIM (2.11.0 dans notre cas)
