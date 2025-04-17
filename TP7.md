@@ -1,7 +1,7 @@
 # TP7 : Sécurisation du service mail
 
 Noms des auteurs : Brico Nathan, Devis Xavier, Vandermeulen Yann
-Date de réalisation : ......
+Date de réalisation : 17/04/2025
 
 # Introduction
 
@@ -14,6 +14,10 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+![image](https://github.com/user-attachments/assets/c950b9e2-7ffc-4f42-90b0-a58e927c345d)
+![image](https://github.com/user-attachments/assets/414ff566-f705-40d1-8e47-c3d842eb0c1a)
+![image](https://github.com/user-attachments/assets/bce6df2d-ddbe-4ca5-a0a7-75a1fef7beae)
+
 
 ### Réponses aux questions
 
