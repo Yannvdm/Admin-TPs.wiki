@@ -9,6 +9,8 @@ Date de réalisation : 17/04/2025
 
 Documentez brièvement la répartition de vos services sur les différents VPS, et notamment le service mail.  
  
+Tout sur le même et backup sur un autre.
+
 # 1.  Mise en place du service mail
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
