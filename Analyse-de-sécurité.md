@@ -58,6 +58,26 @@
 | REP  | Aucune surveillance de réputation IP/domaine                                     | Blacklisting par FAI, blocage de service              |
 
 ## Analyse des risques
+
+| #  | Menace                                         | Actif                 | Probabilité | Impact        | Estimation du risque | Contre‑mesure                            |
+|----|------------------------------------------------|-----------------------|-------------|---------------|----------------------|-------------------------------------------|
+| 1  | Exploitation de CVE OS                         | VPS1                  | Moyenne     | Fort          | Élevé                | Mises à jour OS, durcissement SSH         |
+| 2  | Injection XSS / MITM                           | CT1                   | Moyenne     | Fort          | Élevé                | Mise à jour Nginx, TLS ≥ 1.2, HSTS        |
+| 3  | Exécution de code à distance                   | CT2                   | Moyenne     | Fort          | Élevé                | Patch PHP, audit dépendances Composer     |
+| 4  | SQL i / fuite de données                       | CT3                   | Moyenne     | Très fort     | Élevé                | Validation input, restreindre accès DB    |
+| 5  | Open relay / spam                              | CT4                   | Faible      | Moyen         | Moyen                | Durcissement Postfix, antispam / relay    |
+| 6  | Spoofing / amplification DNS                   | CT5                   | Faible      | Moyen         | Moyen                | Durcissement Bind, ACL transferts de zone |
+| 7  | Brute force SSH / contournement Fail2Ban       | CT6                   | Élevée      | Moyen         | Élevé                | Renforcement règles Fail2Ban, clés SSH    |
+| 8  | Perte ou corruption de données                 | DBD                   | Faible      | Fort          | Moyen                | Sauvegardes chiffrées, revue droits        |
+| 9  | Compromission de clés TLS                      | SSL                   | Faible      | Fort          | Élevé                | Rotation régulière, stockage sécurisé     |
+| 10 | Altération des journaux                        | LOG                   | Moyenne     | Moyen         | Moyen                | Centralisation logs, integrity monitoring |
+
+> - **Élevé** : agir en priorité (patching, durcissement).  
+> - **Moyen** : planifier les actions à court/moyen terme.  
+> - **Faible** : surveiller et réévaluer périodiquement.
+
+---
+
 ## Contre-mesures
 ## Gestion des risques résiduels et procédures de détection/réaction/récupération
 ## Amélioration continue
