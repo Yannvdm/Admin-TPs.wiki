@@ -78,6 +78,109 @@
 
 ---
 
-## Contre-mesures
-## Gestion des risques résiduels et procédures de détection/réaction/récupération
+## 4.1.4. Contre-mesures
+
+Une fois les risques identifiés et classés, il faut décider quoi mettre en place pour limiter les dégâts. C’est ce qu’on appelle des contre-mesures. On choisit celles à appliquer selon les moyens qu’on a (budget, temps, personnel).
+
+Les contre-mesures peuvent concerner plusieurs aspects :
+
+### Côté humain
+
+- Sensibilisation à la cybersécurité (phishing, bons mots de passe, etc.)
+- Politique de mot de passe (longs, complexes, changés régulièrement)
+- Accès limités selon les besoins (principe du moindre privilège)
+- Formation des admins/dévs pour éviter les failles comme le XSS
+
+### Côté physique
+
+- Notre VPS est hébergé chez OVH, donc :
+  - Contrôle des accès physiques
+  - Alimentation de secours (onduleurs)
+  - Surveillance vidéo
+  - Climatisation et sécurité incendie
+
+### Côté informatique
+
+- Mises à jour régulières du système et des conteneurs Docker
+- Pare-feu actif pour limiter les flux entrants/sortants
+- Isolation des réseaux (`DMZ`, `db_net`)
+- Seul le conteneur `web` peut accéder à l’extérieur
+- Configuration stricte du serveur DNS et du serveur mail (ex : pas de relais ouvert)
+- Sauvegardes régulières de la base de données MariaDB
+- Chiffrement des communications (HTTPS, TLS pour les mails)
+- Outils de surveillance/logs (fail2ban, auditd, etc.)
+- Protection contre les attaques DoS/DDoS (limitation de requêtes)
+- Revue de sécurité régulière
+
+### Pour garantir que ça dure dans le temps
+
+- Vérification du bon fonctionnement au moment du déploiement
+- Documentation technique claire
+- Suivi des mises à jour de sécurité
+- Surveillance continue (Uptime Kuma, Grafana, etc.)
+- Vérifications périodiques pour s'assurer que tout est encore en place
+
+## 4.1.5. Gestion des risques résiduels et procédures de détection/réaction/récupération
+
+Même avec toutes les précautions prises, il restera toujours des risques. Certains ne sont pas connus (ex : failles zero-day), d’autres sont identifiés mais pas encore couverts par une contre-mesure (par manque de temps ou de budget). Ce sont les risques résiduels.
+
+Comme on ne peut pas tout prévoir, il faut surtout être capable de détecter une attaque rapidement, d’y réagir efficacement, et de se remettre en route le plus vite possible. C’est ça la gestion des risques résiduels.
+
+---
+
+### 1. Détection
+
+Pour pouvoir réagir, il faut d’abord savoir qu’une attaque est en cours.
+
+- Mise en place d’outils de surveillance (ex : Uptime Kuma, fail2ban, auditd)
+- Analyse des logs système, Apache/Nginx, mail, etc.
+- Systèmes de détection/prévention d'intrusion (IDS/IPS)
+- Alertes configurées (ex : notification mail ou webhook en cas d'anomalie)
+
+---
+
+### 2. Réaction
+
+Une fois l’attaque détectée :
+
+- Analyser rapidement ce qu’il se passe (quel service est touché, nature de l’attaque)
+- Mobiliser les bonnes personnes (techs, admin, décisionnaires)
+- Isoler les systèmes impactés pour limiter les dégâts
+- Appliquer des réponses rapides (ex : bloquer une IP, couper un service compromis)
+
+Le but ici : stopper l’attaque et éviter qu’elle s’étende.
+
+---
+
+### 3. Récupération
+
+Après la réponse d’urgence, il faut revenir à un état stable.
+
+- Restaurer les sauvegardes si des données ont été perdues ou modifiées
+- Réinstaller les conteneurs ou services compromis si besoin
+- Vérifier l’intégrité des systèmes
+- Appliquer les patchs nécessaires
+- Communiquer s’il y a eu impact sur des utilisateurs externes
+
+---
+
+### 4. Continuité des activités
+
+Pour minimiser l’impact global d’une attaque, il faut un plan clair : c’est ce qu’on appelle un Plan de Reprise d’Activité (PRA, ou Disaster Recovery Plan).
+
+Ce plan doit définir :
+- Quelles ressources sont critiques
+- Quelles sont les étapes à suivre pour redémarrer les services
+- Qui fait quoi en cas de crise
+
+---
+
+### 5. Deux indicateurs clés
+
+- **RPO (Recovery Point Objective)** : combien de données on accepte de perdre. Par exemple, si le RPO est de 6h, il faut faire une sauvegarde au moins toutes les 6 heures.
+- **RTO (Recovery Time Objective)** : combien de temps max un service peut être hors-ligne. Si le RTO est de 2h, on doit pouvoir relancer le service en moins de 2h après l’incident.
+
+---
+
+
 ## Amélioration continue
