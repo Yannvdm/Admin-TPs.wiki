@@ -183,4 +183,44 @@ Ce plan doit définir :
 ---
 
 
-## Amélioration continue
+## 4.1.6. Amélioration continue
+
+Cette analyse de sécurité ne doit pas être considérée comme un document fini et rangé dans un tiroir. Au contraire, elle doit évoluer en permanence.
+
+Les menaces changent, les technologies évoluent, et l’infrastructure aussi. Il faut donc revoir régulièrement tout ce qu’on a mis en place.
+
+---
+
+### 1. Veille technologique
+
+Les responsables doivent rester informés :
+
+- des nouvelles failles (ex : CVE publiées)
+- des nouvelles bonnes pratiques
+- des mises à jour de sécurité pour les logiciels utilisés (Docker, PHP, MariaDB, etc.)
+- des outils de surveillance ou de détection plus performants
+
+---
+
+### 2. Suivi du fonctionnement au quotidien
+
+Analyser régulièrement :
+
+- si les contre-mesures mises en place fonctionnent bien
+- s’il y a eu des alertes ou incidents récents
+- si de nouveaux biens ou services ont été ajoutés à l’infra (et donc doivent être analysés)
+
+---
+
+### 3. Révisions régulières
+
+Il est important de programmer des révisions de l’analyse de risques, par exemple tous les 6 mois ou après un changement important (ajout d’un service, changement d’infra, mise à jour majeure, etc.).
+
+Ces révisions permettent de :
+
+- Ajouter de nouvelles menaces identifiées
+- Supprimer ou modifier des contre-mesures obsolètes
+- Améliorer les procédures (réaction, PRA, etc.)
+
+---
+
