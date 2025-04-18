@@ -11,17 +11,20 @@ OpenDKIM ne parvient pas à faire correspondre l'expéditeur et ne signe pas les
 
 Normalement, en vérifiant sur le site DKIM Validator, on devrait avoir la trace d'une signature DKIM lors de l'envoi d'un mail: 
 
-![image](https://cdn.discordapp.com/attachments/1294243283291344999/1361035443436654662/image.png?ex=67fd4a88&is=67fbf908&hm=c8bf8c95c6eb56c92c681b56521d0230e1c5061e62ee0322de423613e1ec31fa&)
+![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/image.png)
 ### Résultat obtenu:
 
 Mais après l'envoie du mail nous obtenons ceci:
 
-![image](https://media.discordapp.net/attachments/1328791564293509234/1360629807393673486/image.png?ex=67fd2241&is=67fbd0c1&hm=a4fc6bf28b6971b308aeaa2a3e0226ed25467f40596c422c1353965b512be628&=&format=webp&quality=lossless)
-![image](https://cdn.discordapp.com/attachments/1328791564293509234/1360627473263493170/image.png?ex=67fd2014&is=67fbce94&hm=2336b5bab02555987c756ce85050f62bff54309f9049f3ef7329df6d7129e106&)
+![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/dkimmxtoolbox.png)
+![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/bad%20result.png)
 
 on voit bien que le site MXToolbox trouve notre cle DKIM mais elle n'est pas liée au mail sur DKIMValidator.
 Pourquoi?
 
+voici ce que l'on vois dans les logs:
+
+![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/consoledkim.png)
 
 ## Début d'analyse du problème
 
