@@ -246,4 +246,4 @@ avec dkim validator:
 
 dans les logs du server:
 
-![image]()
+![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/screen%20logs.png)
