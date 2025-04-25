@@ -172,14 +172,6 @@ nano /etc/opendkim/SigningTable
 
 ### 3. Vérifier l'encodage
 
-Optionnel mais recommandé :
-
-```bash
-dos2unix /etc/opendkim/SigningTable
-```
-
-Ou vérifier avec :
-
 ```bash
 cat -A /etc/opendkim/SigningTable
 ```
