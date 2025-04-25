@@ -130,8 +130,6 @@ Détaillez ici ce qui posait problème  :
 ## Étapes de correction du bug OpenDKIM avec `*@domaine` dans SigningTable
 
 
----
-
 ## Contexte du bug
 
 - En utilisant une entrée `*@m1-8.ephec-ti.be` dans `/etc/opendkim/SigningTable`, les mails ne sont **pas signés**.
@@ -143,7 +141,7 @@ Détaillez ici ce qui posait problème  :
 
 ---
 
-## 🛠️ Étapes de correction
+## Étapes de correction
 
 ### 1. Entrer dans le conteneur mail
 
