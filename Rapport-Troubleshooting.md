@@ -126,7 +126,119 @@ Détaillez ici ce qui posait problème  :
 	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
 
 # 4. Correction du bug
-Donner les étapes pour corriger le bug. 
+
+# ✅ Étapes de correction du bug OpenDKIM avec `*@domaine` dans SigningTable
+
+
+---
+
+## 🧩 Contexte du bug
+
+- En utilisant une entrée `*@m1-8.ephec-ti.be` dans `/etc/opendkim/SigningTable`, les mails ne sont **pas signés**.
+- OpenDKIM retourne dans les logs :
+  ```
+  no signing table match for 'user1@m1-8.ephec-ti.be'
+  no signature data
+  ```
+
+---
+
+## 🛠️ Étapes de correction
+
+### 1. Entrer dans le conteneur mail
+
+```bash
+docker exec -it mail bash
+```
+
+---
+
+### 2. Éditer le fichier `/etc/opendkim/SigningTable`
+
+Remplacer ou supprimer toute ancienne ligne, puis ajouter **les adresses une par une** :
+
+```txt
+user1@m1-8.ephec-ti.be    mail._domainkey.m1-8.ephec-ti.be
+user2@m1-8.ephec-ti.be    mail._domainkey.m1-8.ephec-ti.be
+```
+
+✅ Utiliser `nano` ou un éditeur Unix-safe :
+
+```bash
+nano /etc/opendkim/SigningTable
+```
+
+---
+
+### 3. Vérifier l'encodage
+
+Optionnel mais recommandé :
+
+```bash
+dos2unix /etc/opendkim/SigningTable
+```
+
+Ou vérifier avec :
+
+```bash
+cat -A /etc/opendkim/SigningTable
+```
+
+---
+
+### 4. Vérifier le fichier `/etc/opendkim/KeyTable`
+
+Doit contenir :
+
+```txt
+mail._domainkey.m1-8.ephec-ti.be m1-8.ephec-ti.be:mail:/etc/opendkim/keys/mail.m1-8.ephec-ti.be.private
+```
+
+---
+
+### 5. Vérifier les droits sur la clé privée
+
+```bash
+ls -l /etc/opendkim/keys
+chown opendkim:opendkim mail.m1-8.ephec-ti.be.private
+chmod 600 mail.m1-8.ephec-ti.be.private
+```
+
+---
+
+### 6. Redémarrer OpenDKIM
+
+```bash
+supervisorctl restart opendkim
+```
+
+---
+
+### 7. Vérifier les logs
+
+```bash
+tail -f /var/log/mail.log | grep opendkim
+```
+
+✅ Vous devez voir :
+
+```
+DKIM-Signature field added (s=mail, d=m1-8.ephec-ti.be)
+```
+
+---
+
+## ✅ Résultat
+
+- Les mails envoyés depuis `user1` ou `user2` sont désormais signés avec DKIM.
+- Plus d'erreur de type "no signing table match".
+
+---
+
+## 📝 Remarque
+
+Le support des wildcards `*@domain` semble instable dans certaines versions/configs. En attendant une solution propre, déclarer chaque utilisateur individuellement est **la méthode la plus fiable**.
+ 
 
 # 5. Validation
 
