@@ -102,17 +102,18 @@ Aucune signature DKIM n'est appliquée.
 
 # 2. Analyse du problème
 
-Dans cette section, vous listez systématiquement tous les symptômes collectés.  Pour chaque étape, vous donnez, brièvement mais précisément : 
-- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-- le résultat obtenu  (screenshot)
-- la conclusion que vous tirez de cette étape d'analyse
+Symptôme 1 — Configuration initiale DKIM
+Commande : Consultation du fichier /etc/opendkim/SigningTable
 
-## Exemple de premier symptôme
-- Commande : depuis un poste client sur Internet, effectuer un ```ping www.lx-y.ephec-ti.be```. 
-- Résultat obtenu : 100% de perte, request timeout
-- Conclusions : 
-	- Le ping a pu partir vers une adresse IP => La résolution DNS a renvoyé une adresse
-	- Le ping n'est pas revenu => l'hôte est down ou les messages ICMP sont filtrés.  
+Contexte : Machine mail (Docker) — tentative d’utiliser une wildcard
+
+Résultat obtenu : Contenu initial :
+
+![image](https://github.com/user-attachments/assets/6186acbe-15e2-43c1-88f7-802d3fea7053)
+On voit ces erreurs dans les logs : 
+
+![image](https://github.com/user-attachments/assets/0f66b86b-e3c8-4752-8fab-8737219838e0)
+  
 ## Second symptome
 - Commande : ....
 - Résultat obtenu : ... 
