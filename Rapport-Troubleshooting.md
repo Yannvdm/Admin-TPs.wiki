@@ -233,9 +233,10 @@ Le support des wildcards `*@domain` semble instable dans certaines versions/conf
 ## Procédure
 Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
 
-verification dans DKIM validator.
+* verification dans DKIM validator.
 
-verification dans les logs:
+* verification dans les logs:
+
 ```bash
 docker logs -f mail
 ```
