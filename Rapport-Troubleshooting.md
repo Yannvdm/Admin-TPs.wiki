@@ -254,3 +254,5 @@ avec dkim validator:
 dans les logs du server:
 
 ![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/screen%20logs.png)
+
+## grace a cela, nous pouvons voir que le bug est résolu et la signature est désormais fonctionnelle
