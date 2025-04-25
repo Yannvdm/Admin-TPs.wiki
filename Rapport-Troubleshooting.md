@@ -242,3 +242,7 @@ Documentez les étapes d' procédure de validation pour s'assurer que le bug est
 
 ## Vérification
 - Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
+
+avec dkim validator:
+
+![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/image.png)
