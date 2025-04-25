@@ -127,12 +127,12 @@ Détaillez ici ce qui posait problème  :
 
 # 4. Correction du bug
 
-# ✅ Étapes de correction du bug OpenDKIM avec `*@domaine` dans SigningTable
+## Étapes de correction du bug OpenDKIM avec `*@domaine` dans SigningTable
 
 
 ---
 
-## 🧩 Contexte du bug
+## Contexte du bug
 
 - En utilisant une entrée `*@m1-8.ephec-ti.be` dans `/etc/opendkim/SigningTable`, les mails ne sont **pas signés**.
 - OpenDKIM retourne dans les logs :
@@ -161,8 +161,7 @@ Remplacer ou supprimer toute ancienne ligne, puis ajouter **les adresses une par
 user1@m1-8.ephec-ti.be    mail._domainkey.m1-8.ephec-ti.be
 user2@m1-8.ephec-ti.be    mail._domainkey.m1-8.ephec-ti.be
 ```
-
-✅ Utiliser `nano` ou un éditeur Unix-safe :
+ Utiliser `nano` ou un éditeur Unix-safe :
 
 ```bash
 nano /etc/opendkim/SigningTable
@@ -211,8 +210,7 @@ supervisorctl restart opendkim
 ```bash
 tail -f /var/log/mail.log | grep opendkim
 ```
-
-✅ Vous devez voir :
+On devez voir :
 
 ```
 DKIM-Signature field added (s=mail, d=m1-8.ephec-ti.be)
@@ -220,14 +218,14 @@ DKIM-Signature field added (s=mail, d=m1-8.ephec-ti.be)
 
 ---
 
-## ✅ Résultat
+## Résultat
 
 - Les mails envoyés depuis `user1` ou `user2` sont désormais signés avec DKIM.
 - Plus d'erreur de type "no signing table match".
 
 ---
 
-## 📝 Remarque
+## Remarque
 
 Le support des wildcards `*@domain` semble instable dans certaines versions/configs. En attendant une solution propre, déclarer chaque utilisateur individuellement est **la méthode la plus fiable**.
  
