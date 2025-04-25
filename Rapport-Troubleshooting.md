@@ -102,7 +102,9 @@ Aucune signature DKIM n'est appliquée.
 
 # 2. Analyse du problème
 
-Symptôme 1 — Configuration initiale DKIM
+## Premier symptome 
+— Configuration initiale DKIM
+
 Commande : Consultation du fichier /etc/opendkim/SigningTable dans le docker mailserver
 
 Contexte : Machine mail (Docker) — tentative d’utiliser une wildcard
