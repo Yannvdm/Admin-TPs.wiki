@@ -103,19 +103,25 @@ Aucune signature DKIM n'est appliquée.
 # 2. Analyse du problème
 
 Symptôme 1 — Configuration initiale DKIM
-Commande : Consultation du fichier /etc/opendkim/SigningTable
+Commande : Consultation du fichier /etc/opendkim/SigningTable dans le docker mailserver
 
 Contexte : Machine mail (Docker) — tentative d’utiliser une wildcard
 
 Résultat obtenu : Contenu initial :
 
 ![image](https://github.com/user-attachments/assets/6186acbe-15e2-43c1-88f7-802d3fea7053)
+
 On voit ces erreurs dans les logs : 
 
 ![image](https://github.com/user-attachments/assets/0f66b86b-e3c8-4752-8fab-8737219838e0)
+
+Conclusion : OpenDKIM ne reconnaît pas la wildcard *@domaine dans SigningTable ; il ne trouve donc pas la clé correspondante, ce qui empêche la signature DKIM 
   
 ## Second symptome
-- Commande : ....
+Commande : Remplacement de la ligne wildcard par :
+
+![image](https://github.com/user-attachments/assets/c33fb124-9cda-4538-8774-53b67f68810b)
+
 - Résultat obtenu : ... 
 - Conclusions : .... 
 
