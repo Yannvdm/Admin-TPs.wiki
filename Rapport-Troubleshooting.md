@@ -246,3 +246,7 @@ Documentez les étapes d' procédure de validation pour s'assurer que le bug est
 avec dkim validator:
 
 ![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/image.png)
+
+dans les logs du server:
+
+![image]()
