@@ -234,12 +234,14 @@ Le support des wildcards `*@domain` semble instable dans certaines versions/conf
 Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
 
 * verification dans DKIM validator.
+grace a DKIM validator, nous pouvons voir si notre mail est bien signé ainsi que d'avoir d'autres informations sur cette fameuse signature DKIM.
 
 * verification dans les logs:
 
 ```bash
 docker logs -f mail
 ```
+pour voir les logs et voir si un signature est bien appliqué au mail.
 
 ## Vérification
 - Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
