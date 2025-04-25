@@ -236,9 +236,10 @@ Le support des wildcards `*@domain` semble instable dans certaines versions/conf
 
 ## Procédure
 Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
-1.  Commande 1 - résultat attendu
-2. Commande 2 - résultat attendu
-3. ... 
+verification dans les logs:
+```bash
+docker logs -f mail
+```
 
 ## Vérification
 - Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
