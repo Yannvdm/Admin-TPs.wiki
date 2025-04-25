@@ -122,8 +122,15 @@ Commande : Remplacement de la ligne wildcard par :
 
 ![image](https://github.com/user-attachments/assets/c33fb124-9cda-4538-8774-53b67f68810b)
 
-- Résultat obtenu : ... 
-- Conclusions : .... 
+- Résultat obtenu : Toujours la même erreur
+
+![image](https://github.com/user-attachments/assets/ddb5662b-be6e-44a2-9cd8-763c26ba8e34)
+
+On vérifie le fichier /etc/opendkim/KeyTable : 
+
+![image](https://github.com/user-attachments/assets/2e1ba669-8b9f-4110-a4e5-95e7b2a544f1)
+
+- Conclusions : Malgré une entrée explicite correcte, OpenDKIM continue à signaler que la clé n’est pas trouvée. Cela veut potentiellement dire qu'il y a un dysfonctionnement ou un bug dans la résolution SigningTable → KeyTable.
 
 # 3. Explication du problème 
 Détaillez ici ce qui posait problème  : 
