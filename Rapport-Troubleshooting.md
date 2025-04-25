@@ -233,7 +233,8 @@ Le support des wildcards `*@domain` semble instable dans certaines versions/conf
 ## Procédure
 Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
 
-* verification dans DKIM validator.
+* verification dans DKIM validator:
+
 grace a DKIM validator, nous pouvons voir si notre mail est bien signé ainsi que d'avoir d'autres informations sur cette fameuse signature DKIM.
 
 * verification dans les logs:
