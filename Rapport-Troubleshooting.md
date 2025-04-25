@@ -271,4 +271,8 @@ dans les logs du server:
 
 ![image](https://github.com/Yannvdm/Admin-TPs/blob/main/img/screen%20logs.png)
 
+le mail apparait dans la trace wireshark en tls: 
+
+![image](https://github.com/user-attachments/assets/a41cf3df-e951-48ca-ba48-3c82ac0ea1c9)
+
 ## grace a cela, nous pouvons voir que le bug est résolu et la signature est désormais fonctionnelle
