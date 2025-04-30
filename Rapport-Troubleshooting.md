@@ -135,11 +135,14 @@ On vérifie le fichier /etc/opendkim/KeyTable :
 - Conclusions : Malgré une entrée explicite correcte, OpenDKIM continue à signaler que la clé n’est pas trouvée. Cela veut potentiellement dire qu'il y a un dysfonctionnement ou un bug dans la résolution SigningTable → KeyTable.
 
 # 3. Explication du problème 
-Détaillez ici ce qui posait problème  : 
-- Le bug en lui-même : ligne de config erronnée, opération non effectuée, ... 
-	- Ex : le serveur DNS n'a pas été redémarré après modification du fichier de zone
-- L'explication : pourquoi cette erreur a mené aux symptômes observés.  
-	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
+
+Le bug réside dans le fait qu'OpenDKIM ne parvient pas à interpréter ou à traiter la wildcard `*@domaine` dans le fichier SigningTable.
+
+Cela provoque l’absence de correspondance, et donc aucune signature DKIM appliquée.
+
+Ce comportement est incorrect, car selon la documentation officielle, les wildcards devraient être pris en charge.
+
+
 
 # 4. Correction du bug
 
