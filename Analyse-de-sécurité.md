@@ -2,8 +2,13 @@
 
 ## Schéma réseau du VPS
 
-![IMG_0904](https://github.com/user-attachments/assets/55324d0c-edb2-4e84-82a8-87c276a227c1)
+![image](https://github.com/user-attachments/assets/28f4e425-2f5f-4b3f-addc-f906265637ab)
 
+## Explications : 
+
+La configuration permet une sécurisation et une isolation des containers qui interagissent avec l'extérieur et ceux qui ne communiquent qu'exclusivement en interne.
+
+Deux Réseaux bridge, DMZ `(172.20.0.0/16)` qui comprend l'exposition web extérieur et le php pour interagir avec la base de données, Db_net `(172.27.0.0/16)` qui est le réseau pour les communications de la base de données avec le php sans port extérieurs. Cela permet de séparer les services internes et externes pour être plus sécurisé en cas d'attaque
 
 ## Identification des biens
 
