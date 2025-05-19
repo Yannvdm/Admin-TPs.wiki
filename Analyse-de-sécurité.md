@@ -26,23 +26,6 @@ Deux Réseaux bridge, DMZ `(172.20.0.0/16)` qui comprend l'exposition web extér
 
 ---
 
-#### 2. Cartographie et classification des actifs
-
-| ID    | Nom de l’actif                        | Type                    | Localisation             | Criticité  |
-|-------|---------------------------------------|-------------------------|--------------------------|------------|
-| VPS1  | Instance VPS (hôte Docker)            | Infrastructure physique | OVH Cloud / Data Center  | Haute      |
-| CT1   | Conteneur **web** (Nginx, HTTPS/HTTP)  | Service applicatif      | Réseau DMZ Docker        | Très haute |
-| CT2   | Conteneur **php** (backend applicatif)| Service applicatif      | DMZ & db_net Docker      | Moyenne    |
-| CT3   | Conteneur **MariaDB** (BD clients)    | Données / service       | Réseau db_net Docker     | Très haute |
-| CT4   | Conteneur **mail** (Postfix/Dovecot)  | Service messagerie      | Réseau mail Docker       | Moyenne    |
-| CT5   | Conteneur **DNS** (Bind)              | Service DNS             | Réseau dns Docker        | Moyenne    |
-| CT6   | **Fail2Ban** (filtrage d’accès)       | Sécurité / service      | Système hôte (ETH)       | Haute      |
-| APL   | Code source de l’application Web      | Données / code source   | Conteneurs web & php     | Haute      |
-| DBD   | Jeu de données clients (BD)           | Données sensibles       | Conteneur MariaDB        | Très haute |
-| SSL   | Certificats TLS/SSL                   | Secrets / certification | Conteneur web            | Très haute |
-| LOG   | Logs d’accès (web, mail, DNS)         | Données / journaux      | Hôte & conteneurs        | Moyenne    |
-| REP   | Réputation IP / domaine               | Biens immatériels       | Internet                 | Haute      |
-
 ## Vulnérabilités et menaces
 
 | ID   | Vulnérabilités clés                                                              | Menaces associées                                     |
