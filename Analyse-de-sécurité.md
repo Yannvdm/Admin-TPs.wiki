@@ -22,9 +22,7 @@ Deux Réseaux bridge, DMZ `(172.20.0.0/16)` qui comprend l'exposition web extér
    - Clés de chiffrement, certificats TLS/SSL, secrets et identifiants d’accès(clé SSH et autre)
 
 3. **Biens immatériels**  
-   - Réputation et image de marque  
-   - Propriété intellectuelle (codes source, brevets, marques)  
-   - Compétences et savoir‑faire (expertise des employés, processus métier)
+   - Propriété intellectuelle (codes source, brevets, marques)
 
 ---
 
