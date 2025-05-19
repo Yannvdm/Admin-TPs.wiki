@@ -112,6 +112,10 @@ Même avec toutes les précautions prises, il restera toujours des risques. Cert
 
 Comme on ne peut pas tout prévoir, il faut surtout être capable de détecter une attaque rapidement, d’y réagir efficacement, et de se remettre en route le plus vite possible. C’est ça la gestion des risques résiduels.
 
+* Monitoring non temps-réel (vérifications périodiques uniquement)
+* Dépendance à OVH
+
+
 ---
 
 ### 1. Détection
