@@ -47,14 +47,14 @@ Deux Réseaux bridge, DMZ `(172.20.0.0/16)` qui comprend l'exposition web extér
 
 | #  | Menace                                         | Actif                 | Probabilité | Impact        | Estimation du risque | Contre‑mesure                            |
 |----|------------------------------------------------|-----------------------|-------------|---------------|----------------------|-------------------------------------------|
-| 1  | Exploitation de CVE OS                         | VPS1                  | Moyenne     | Fort          | Élevé                | Mises à jour OS, durcissement SSH         |
+| 1  | Exploitation de CVE OS                         | VPS1                  | Moyenne     | Fort          | Élevé                | Mises à jour OS, durcissement SSH   (mise a jour reguliere du VPS)      |
 | 2  | Injection XSS / MITM                           | CT1                   | Moyenne     | Fort          | Élevé                | Mise à jour Nginx, TLS ≥ 1.2, HSTS        |
-| 3  | Exécution de code à distance                   | CT2                   | Moyenne     | Fort          | Élevé                | Patch PHP, audit dépendances Composer     |
-| 4  | SQL i / fuite de données                       | CT3                   | Moyenne     | Très fort     | Élevé                | Validation input, restreindre accès DB    |
-| 5  | Open relay / spam                              | CT4                   | Faible      | Moyen         | Moyen                | Durcissement Postfix, antispam / relay    |
+| 3  | Exécution de code à distance                   | CT2                   | Moyenne     | Fort          | Élevé                | Patch PHP, audit dépendances Composer    |
+| 4  | SQL i / fuite de données                       | CT3                   | Moyenne     | Très fort     | Élevé                | Validation input, restreindre accès DB  (identifiant et mots de pass pour la DB)  |
+| 5  | Open relay / spam                              | CT4                   | Faible      | Moyen         | Moyen                | Durcissement Postfix, antispam / relay  (spam assassin)  |
 | 6  | Spoofing / amplification DNS                   | CT5                   | Faible      | Moyen         | Moyen                | Durcissement Bind, ACL transferts de zone |
-| 7  | Brute force SSH / contournement Fail2Ban       | CT6                   | Élevée      | Moyen         | Élevé                | Renforcement règles Fail2Ban, clés SSH    |
-| 8  | Perte ou corruption de données                 | DBD                   | Faible      | Fort          | Moyen                | Sauvegardes chiffrées, revue droits        |
+| 7  | Brute force SSH / contournement Fail2Ban       | CT6                   | Élevée      | Moyen         | Élevé                | Renforcement règles Fail2Ban, clés SSH  connection par cle ssh changer regulierement)  |
+| 8  | Perte ou corruption de données                 | DBD                   | Faible      | Fort          | Moyen                | Sauvegardes chiffrées, revue droits    (back up sur autres vps)    |
 | 9  | Compromission de clés TLS                      | SSL                   | Faible      | Fort          | Élevé                | Rotation régulière, stockage sécurisé     |
 | 10 | Altération des journaux                        | LOG                   | Moyenne     | Moyen         | Moyen                | Centralisation logs, integrity monitoring |
 
