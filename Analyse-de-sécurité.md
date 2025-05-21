@@ -85,59 +85,138 @@ REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service m
 
 ---
 
-## 4.1.4. Contre-mesures
+---
 
-Une fois les risques identifiés et classés, il faut décider quoi mettre en place pour limiter les dégâts. C’est ce qu’on appelle des contre-mesures. On choisit celles à appliquer selon les moyens qu’on a (budget, temps, personnel).
+# 🔍 Détection, Réaction et Récupération
 
-Les contre-mesures peuvent concerner plusieurs aspects :
+## 1. Détection
 
-### Côté humain
+Pour pouvoir réagir, il faut d’abord savoir qu’une attaque est en cours.
 
-- Sensibilisation à la cybersécurité (phishing, bons mots de passe, etc.)
-- Politique de mot de passe (longs, complexes, changés régulièrement)
-- Accès limités selon les besoins (principe du moindre privilège)
-- Formation des admins/dévs pour éviter les failles comme le XSS
-
-### Côté physique
-
-- Notre VPS est hébergé chez OVH, donc :
-  - Contrôle des accès physiques
-  - Alimentation de secours (onduleurs)
-  - Surveillance vidéo
-  - Climatisation et sécurité incendie
-
-### Côté informatique
-
-- Mises à jour régulières du système et des conteneurs Docker
-- Pare-feu actif pour limiter les flux entrants/sortants
-- Isolation des réseaux (`DMZ`, `db_net`)
-- Seul le conteneur `web` peut accéder à l’extérieur
-- Configuration stricte du serveur DNS et du serveur mail (ex : pas de relais ouvert)
-- Sauvegardes régulières de la base de données MariaDB
-- Chiffrement des communications (HTTPS, TLS pour les mails)
-- Outils de surveillance/logs (fail2ban, auditd, etc.)
-- Protection contre les attaques DoS/DDoS (limitation de requêtes)
-- Revue de sécurité régulière
-
-### Pour garantir que ça dure dans le temps
-
-- Vérification du bon fonctionnement au moment du déploiement
-- Documentation technique claire
-- Suivi des mises à jour de sécurité
-- Surveillance continue (Uptime Kuma, Grafana, etc.)
-- Vérifications périodiques pour s'assurer que tout est encore en place
-
-## 4.1.5. Gestion des risques résiduels et procédures de détection/réaction/récupération
-
-Même avec toutes les précautions prises, il restera toujours des risques. Certains ne sont pas connus (ex : failles zero-day), d’autres sont identifiés mais pas encore couverts par une contre-mesure (par manque de temps ou de budget). Ce sont les risques résiduels.
-
-Comme on ne peut pas tout prévoir, il faut surtout être capable de détecter une attaque rapidement, d’y réagir efficacement, et de se remettre en route le plus vite possible. C’est ça la gestion des risques résiduels.
-
-* Monitoring non temps-réel (vérifications périodiques uniquement)
-* Dépendance à OVH
-
+- Mise en place d’outils de surveillance (`Uptime Kuma`, `fail2ban`, `auditd`)
+- Analyse des logs système, Nginx, mail, etc.
+- Systèmes de détection/prévention d'intrusion (IDS/IPS)
+- Alertes configurées (notification par mail ou webhook en cas d'anomalie)
 
 ---
+
+## 2. Réaction
+
+Une fois l’attaque détectée :
+
+- Analyse rapide : quel service est touché, quelle est la nature de l’attaque ?
+- Mobilisation des personnes compétentes (admin, techniciens, décisionnaires)
+- Isolation des systèmes touchés pour limiter les dégâts
+- Réactions immédiates : bloquer une IP, couper un service compromis
+
+**Objectif** : stopper l’attaque et éviter qu’elle ne s’étende.
+
+---
+
+## 3. Récupération
+
+Une fois l’incident maîtrisé (par exemple une attaque stoppée ou une panne résolue), il faut remettre l’infrastructure dans un état stable et fonctionnel. Dans notre cas, le processus de récupération serait **principalement manuel**, car aucune automatisation complète n’a encore été mise en place.
+
+Étapes envisagées :
+
+- **Restaurer les sauvegardes** si elles existent (base de données, configuration de services, etc.)
+  - À l’heure actuelle, aucune sauvegarde automatisée n’est configurée. Cette étape serait donc très limitée.
+- **Réinstaller les services nécessaires** :
+  - Nginx, MariaDB, Postfix, Dovecot, Bind...
+  - Refaire les configurations à partir de la documentation ou de la mémoire des opérations précédentes
+- **Vérifier l’intégrité des systèmes** :
+  - Contrôler les accès SSH
+  - Vérifier que les ports exposés sont les bons
+  - Lancer des tests manuels pour confirmer que les services répondent correctement
+- **Réappliquer les mises à jour de sécurité** si elles ne sont plus présentes après la réinstallation
+- **Communiquer aux utilisateurs** :
+  - Si le service est public ou partagé, prévenir des interruptions ou pertes de données éventuelles
+  - Si le service est interne (TP), informer l’enseignant ou les coéquipiers de la reprise
+
+Nous avons conscience que ce plan est **fragile sans automatisation ni backup**, mais il s’agit d’un premier niveau de réaction basé sur nos moyens disponibles.
+
+---
+
+## 4. Continuité des activités (PRA)
+
+Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un incident critique (perte de VPS, corruption système, faille majeure) et à **reprendre les services le plus rapidement possible**.
+
+
+
+### 🔧 Ressources critiques
+
+- Serveur web (Nginx)
+- Base de données (MariaDB)
+- Services DNS et mail (Bind, Postfix, Dovecot)
+- Accès SSH à l’infrastructure
+
+### 🧭 Étapes de redémarrage (manuelles à ce jour)
+
+1. Création d’un nouveau VPS
+2. Réinstallation du système (Ubuntu + paquets de base)
+3. Installation des services nécessaires
+4. Reconfiguration des fichiers (via dépôt Git ou reparamétrage manuel)
+5. Vérification de bon fonctionnement (ping, services, ports)
+6. Réexposition DNS/mail si nécessaire
+
+### 👥 Répartition des rôles
+
+- Tous les membres de l’équipe doivent être capables de :
+  - Accéder au VPS
+  - Réinstaller les composants essentiels
+  - Documenter les étapes au fur et à mesure
+- En cas de crise, un responsable est désigné pour :
+  - Coordonner les tâches
+  - Communiquer avec les enseignants (ou utilisateurs)
+
+
+
+
+## 5. Indicateurs de résilience
+
+- **RPO (Recovery Point Objective)** : 12 heures (fréquence de sauvegarde)
+- **RTO (Recovery Time Objective)** : 1h30 à 2h pour restaurer totalement l’infrastructure
+
+---
+
+# 🔄 Amélioration continue
+
+## 1. Veille technologique
+
+Les responsables doivent suivre régulièrement :
+
+- Les vulnérabilités récentes (ex : CVE)
+- Les meilleures pratiques en cybersécurité
+- Les mises à jour critiques (Docker, MariaDB, PHP, etc.)
+- L’évolution des outils de détection et de surveillance
+
+---
+
+## 2. Suivi quotidien
+
+Surveillance régulière de :
+
+- L’efficacité des contre-mesures
+- Les incidents ou alertes récentes
+- Les éventuelles évolutions de l’infrastructure
+
+---
+
+## 3. Révision périodique
+
+L’analyse des risques est mise à jour :
+
+- Tous les 6 mois
+- Ou à chaque changement majeur (nouveau service, migration, etc.)
+
+Ces révisions permettent :
+
+- D’identifier de nouvelles menaces
+- D’adapter ou retirer des contre-mesures obsolètes
+- D’améliorer la réponse aux incidents
+
+---
+
 
 ### 1. Détection
 
@@ -150,57 +229,20 @@ Pour pouvoir réagir, il faut d’abord savoir qu’une attaque est en cours.
 
 ---
 
-### 2. Réaction
+# ⚠️ Risques résiduels
 
-Une fois l’attaque détectée :
+Malgré la mise en place de nombreuses contre-mesures, certains risques restent présents. Ces **risques résiduels** sont ceux pour lesquels nous **n'avons pas pu appliquer la contre-mesure prévue**, principalement pour des raisons de **temps**, de **complexité** ou de **ressources** limitées dans le cadre des TPs.
 
-- Analyser rapidement ce qu’il se passe (quel service est touché, nature de l’attaque)
-- Mobiliser les bonnes personnes (techs, admin, décisionnaires)
-- Isoler les systèmes impactés pour limiter les dégâts
-- Appliquer des réponses rapides (ex : bloquer une IP, couper un service compromis)
+| Risque identifié                    | Contre-mesure prévue                  | Raison de non mise en place                   |
+|------------------------------------|---------------------------------------|-----------------------------------------------|
+| DDoS massif                        | Mise en place d’un CDN comme Cloudflare | Infrastructure non compatible / Hors périmètre |
+| Monitoring temps réel (SIEM)       | Outil comme Wazuh, ELK, Graylog        | Trop complexe et chronophage à configurer     |
+| Haute disponibilité de l'infra     | Réplication sur un second VPS         | Manque de budget pour un second serveur       |
+| Sauvegarde temps réel              | Réplication en continu de la base     | Complexité technique et contraintes de temps  |
+| Détection avancée des intrusions   | IDS/IPS avec alertes corrélées        | Outils non installés faute de temps           |
 
-Le but ici : stopper l’attaque et éviter qu’elle s’étende.
+Ces risques sont **conscients et acceptés**, avec l’idée qu’ils pourraient être traités dans un contexte de production réelle, avec plus de moyens techniques et humains.
 
----
-
-### 3. Récupération
-
-Après la réponse d’urgence, il faut revenir à un état stable.
-
-- Restaurer les sauvegardes si des données ont été perdues ou modifiées
-- Réinstaller les conteneurs ou services compromis si besoin
-- Vérifier l’intégrité des systèmes
-- Appliquer les patchs nécessaires
-- Communiquer s’il y a eu impact sur des utilisateurs externes
-
----
-
-### 4. Continuité des activités
-
-Pour minimiser l’impact global d’une attaque, il faut un plan clair : c’est ce qu’on appelle un Plan de Reprise d’Activité (PRA, ou Disaster Recovery Plan).
-
-Ce plan doit définir :
-- Quelles ressources sont critiques
-- Quelles sont les étapes à suivre pour redémarrer les services
-- Qui fait quoi en cas de crise
-
----
-
-### 5. Deux indicateurs clés
-
-- **RPO (Recovery Point Objective)** : combien de données on accepte de perdre. Par exemple, si le RPO est de 6h, il faut faire une sauvegarde au moins toutes les 6 heures.
-- **RTO (Recovery Time Objective)** : combien de temps max un service peut être hors-ligne. Si le RTO est de 2h, on doit pouvoir relancer le service en moins de 2h après l’incident.
-
----
-
-
-## 4.1.6. Amélioration continue
-
-Cette analyse de sécurité ne doit pas être considérée comme un document fini et rangé dans un tiroir. Au contraire, elle doit évoluer en permanence.
-
-Les menaces changent, les technologies évoluent, et l’infrastructure aussi. Il faut donc revoir régulièrement tout ce qu’on a mis en place.
-
----
 
 ### 1. Veille technologique
 
@@ -234,4 +276,14 @@ Ces révisions permettent de :
 - Améliorer les procédures (réaction, PRA, etc.)
 
 ---
+---
+
+## Utilisation de l’intelligence artificielle
+
+Certaines parties de ce document ont été rédigées ou reformulées à l’aide d’outils d’intelligence artificielle (IA), notamment ChatGPT, afin d’améliorer la clarté, la structure et la cohérence du contenu.
+
+L’ensemble des idées, configurations et choix techniques restent issus du travail réalisé par notre groupe dans le cadre des TPs. L’IA a été utilisée comme un **outil d’aide à la rédaction**, et non comme un substitut au travail réalisé.
+
+
+
 
