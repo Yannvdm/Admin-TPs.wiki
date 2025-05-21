@@ -12,51 +12,72 @@ Deux Réseaux bridge, DMZ `(172.20.0.0/16)` qui comprend l'exposition web extér
 
 ## Identification des biens
 
-1. **Biens physiques**  
-   - Matériel serveur
-   - Postes de travail (laptops)
+1. Biens physiques
 
-2. **Biens logiques**  
-   - Données sensibles (bases de données clients)  
-   - Applications et services (Service Web, conteneurs Docker, mail et DNS)  
-   - Clés de chiffrement, certificats TLS/SSL, secrets et identifiants d’accès(clé SSH et autre)
+    * VPS hébergé chez OVH
 
-3. **Biens immatériels**  
-   - Propriété intellectuelle (codes source, brevets, marques)
+    * Postes de travail pour l'administration
+
+2. Biens logiques
+
+    * Base de données clients (données personnelles, commandes, etc.)
+
+    * Emails (communications clients/fournisseurs)
+
+    * Services applicatifs : serveur Web, PHP, DNS, SMTP
+
+    * Identifiants, clés SSH, certificats TLS/SSL
 
 ---
 
 ## Vulnérabilités et menaces
 
-| ID   | Vulnérabilités clés                                                              | Menaces associées                                     |
-|------|----------------------------------------------------------------------------------|-------------------------------------------------------|
-| VPS1 | OS et packages non mis à jour; ports SSH et Docker exposés sans filtrage         | Exploitation de CVE OS, escalade de privilèges local  |
-| CT1  | Nginx outdated; TLS < 1.2; certificats expirés; configuration par défaut         | Injection XSS, attaque MITM, brute force SSL/TLS      |
-| CT2  | Version PHP vulnérable (CVE), dépendances composant non patchées                 | Exécution de code à distance, prise de contrôle API   |
-| CT3  | Authentification DB faible (pas de restriction d’hôte); absence de chiffrement   | Fuite ou altération de données clients (SQL, vol)     |
-| CT4  | Configuration SMTP ouverte; manque de filtres antispam et anti-relay             | Utilisation comme open relay, spam, phishing          |
-| CT5  | Transfert de zone non restreint; Bind non durci                                  | Résolution DNS détournée, spoofing, amplification DDoS|
-| CT6  | Logs non centralisés; règle Fail2Ban mal paramétrée                              | Bypass de la protection, attaques par brute force     |
-| APL  | Code source non revu; dépendances JS/PHP non verifier                            | Injection de commandes, vol de données sensibles      |
-| DBD  | Absence de backup chiffré; droits de l’utilisateur MariaDB trop larges           | Perte de données, compromission par élévation         |
-| SSL  | Clés privées stockées en clair; pas de rotation régulière                        | Compromission de session, usurpation d’identité       |
-| LOG  | Rotation non planifiée; permissions par défaut trop laxistes                     | Altération des logs, perte de traces d’incident       |
-| REP  | Aucune surveillance de réputation IP/domaine                                     | Blacklisting par FAI, blocage de service              |
+### NGINX
+
+ID | Vulnérabilités | Menaces associées
+-- | -- | --
+CT1 | Nginx obsolète, TLS < 1.2, certificats expirés | MITM, XSS, bruteforce SSL
+CT2 | Version PHP vulnérable, dépendances non patchées | RCE, fuite de données
+APL | Code source non revu, bibliothèques non vérifiées | Injection, vol d'information
+
+### DB
+
+ID | Vulnérabilités | Menaces associées
+-- | -- | --
+CT3 | Authentification faible, port ouvert sur Internet | Accès non autorisé, fuite de données
+DBD | Pas de backup chiffré, droits excessifs | Perte/vol de données
+
+### MAIL/DNS
+
+ID | Vulnérabilités | Menaces associées
+-- | -- | --
+CT4 | SMTP ouvert, absence de filtre antispam | Open relay, spam, phishing
+CT5 | Transfert de zone DNS ouvert, Bind non durci | Spoofing, amplification DDoS
+
+### infra/acces
+
+ID | Vulnérabilités | Menaces associées
+-- | -- | --
+VPS1 | Ports SSH/Docker exposés, OS non mis à jour | Escalade, exploitation CVE
+CT6 | Règles Fail2ban faibles, pas de logs centralisés | Brute force, absence de détection
+SSL | Clés TLS en clair, pas de rotation | Compromission de session, usurpation
+LOG | Permissions laxistes sur logs | Suppression ou falsification de traces
+REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service mail
 
 ## Analyse des risques
 
-| #  | Menace                                         | Actif                 | Probabilité | Impact        | Estimation du risque | Contre‑mesure                            |
-|----|------------------------------------------------|-----------------------|-------------|---------------|----------------------|-------------------------------------------|
-| 1  | Exploitation de CVE OS                         | VPS1                  | Moyenne     | Fort          | Élevé                | Mises à jour OS, durcissement SSH   (mise a jour reguliere du VPS)      |
-| 2  | Injection XSS / MITM                           | CT1                   | Moyenne     | Fort          | Élevé                | Mise à jour Nginx, TLS ≥ 1.2, HSTS        |
-| 3  | Exécution de code à distance                   | CT2                   | Moyenne     | Fort          | Élevé                | Patch PHP, audit dépendances Composer    |
-| 4  | SQL i / fuite de données                       | CT3                   | Moyenne     | Très fort     | Élevé                | Validation input, restreindre accès DB  (identifiant et mots de pass pour la DB)  |
-| 5  | Open relay / spam                              | CT4                   | Faible      | Moyen         | Moyen                | Durcissement Postfix, antispam / relay  (spam assassin)  |
-| 6  | Spoofing / amplification DNS                   | CT5                   | Faible      | Moyen         | Moyen                | Durcissement Bind, ACL transferts de zone |
-| 7  | Brute force SSH / contournement Fail2Ban       | CT6                   | Élevée      | Moyen         | Élevé                | Renforcement règles Fail2Ban, clés SSH  connection par cle ssh changer regulierement)  |
-| 8  | Perte ou corruption de données                 | DBD                   | Faible      | Fort          | Moyen                | Sauvegardes chiffrées, revue droits    (back up sur autres vps)    |
-| 9  | Compromission de clés TLS                      | SSL                   | Faible      | Fort          | Élevé                | Rotation régulière, stockage sécurisé     |
-| 10 | Altération des journaux                        | LOG                   | Moyenne     | Moyen         | Moyen                | Centralisation logs, integrity monitoring |
+|#| Menace | Actif | Prob. | Impact | Risque | Contre-mesure
+-- | -- | -- | -- | -- | -- | --
+1 | CVE OS / Escalade | VPS1 | Moy | Fort | Élevé | MàJ système, pare-feu, SSH durci
+2 | MITM / XSS | CT1 | Moy | Fort | Élevé | TLS ≥ 1.2, certs valides, HSTS
+3 | RCE via PHP | CT2 | Moy | Fort | Élevé | Patch PHP, audit Composer
+4 | Accès DB non autorisé | CT3 | Moy | Très F | Élevé | Changer port, auth forte, firewall
+5 | Spam / phishing | CT4 | Faib | Moy | Moyen | SPF/DKIM, filtre spam, postfix durci
+6 | Spoof DNS / DDoS | CT5 | Faib | Moy | Moyen | ACL, BIND restrictif
+7 | Brute force SSH | CT6 | Élev | Moy | Élevé | Fail2ban, clés SSH, ports personnalisés
+8 | Perte de données | DBD | Faib | Fort | Moyen | Sauvegardes chiffrées, régulières
+9 | Vol de clés TLS | SSL | Faib | Fort | Élevé | Rotation clés, stockage sécurisé
+10 | Suppression de logs | LOG | Moy | Moy | Moyen | Logs centralisés, auditd
 
 > - **Élevé** : agir en priorité (patching, durcissement).  
 > - **Moyen** : planifier les actions à court/moyen terme.  
