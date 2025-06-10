@@ -248,6 +248,7 @@ REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service m
 - **Communiquer** : Message de maintenance aux utilisateurs
 
 ---
+
 ## 3. Récupération
 
 Une fois l’incident maîtrisé (par exemple une attaque stoppée ou une panne résolue), il faut remettre l’infrastructure dans un état stable et fonctionnel. Dans notre cas, le processus de récupération serait **principalement manuel**, car aucune automatisation complète n’a encore été mise en place.
