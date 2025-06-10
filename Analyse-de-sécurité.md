@@ -307,7 +307,6 @@ Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un inc
 
 
 
-
 ## 5. Indicateurs de résilience
 
 - **RPO (Recovery Point Objective)** : 12 heures (fréquence de sauvegarde)
@@ -321,10 +320,10 @@ Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un inc
 
 Les responsables doivent suivre régulièrement :
 
-- Les vulnérabilités récentes (ex : CVE)
-- Les meilleures pratiques en cybersécurité
-- Les mises à jour critiques (Docker, MariaDB, PHP, etc.)
-- L’évolution des outils de détection et de surveillance
+- Les vulnérabilités récentes (ex : CVE), important de rester à jour pour facilement pouvoir trouver des manières de se protéger
+- Les meilleures pratiques en cybersécurité pour pouvoir rester le plus efficace possible
+- Les mises à jour critiques (Docker, MariaDB, PHP, etc.) pour assurer la sécurité des données stockées
+- L’évolution des outils de détection et de surveillance pour assurer une détection efficace en cas de panne
 
 ---
 
@@ -367,39 +366,6 @@ Malgré la mise en place de nombreuses contre-mesures, certains risques restent 
 
 Ces risques sont **conscients et acceptés**, avec l’idée qu’ils pourraient être traités dans un contexte de production réelle, avec plus de moyens techniques et humains.
 
-
-### 1. Veille technologique
-
-Les responsables doivent rester informés :
-
-- des nouvelles failles (ex : CVE publiées)
-- des nouvelles bonnes pratiques
-- des mises à jour de sécurité pour les logiciels utilisés (Docker, PHP, MariaDB, etc.)
-- des outils de surveillance ou de détection plus performants
-
----
-
-### 2. Suivi du fonctionnement au quotidien
-
-Analyser régulièrement :
-
-- si les contre-mesures mises en place fonctionnent bien
-- s’il y a eu des alertes ou incidents récents
-- si de nouveaux biens ou services ont été ajoutés à l’infra (et donc doivent être analysés)
-
----
-
-### 3. Révisions régulières
-
-Il est important de programmer des révisions de l’analyse de risques, par exemple tous les 6 mois ou après un changement important (ajout d’un service, changement d’infra, mise à jour majeure, etc.).
-
-Ces révisions permettent de :
-
-- Ajouter de nouvelles menaces identifiées
-- Supprimer ou modifier des contre-mesures obsolètes
-- Améliorer les procédures (réaction, PRA, etc.)
-
----
 ---
 
 ## Utilisation de l’intelligence artificielle
