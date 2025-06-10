@@ -280,10 +280,10 @@ Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un inc
 
 ### Ressources critiques
 
-- Serveur web (Nginx)
-- Base de données (MariaDB)
-- Services DNS et mail (Bind, Postfix, Dovecot)
-- Accès SSH à l’infrastructure
+- Serveur web (Nginx), permet aux utilisateurs d'atteindre le site de manière publique, sans le serveur web les services sont inaccessibles
+- Base de données (MariaDB), stocke toutes les données persistantes nécessaires au bon fonctionnement de l'application
+- Services DNS et mail (Bind, Postfix, Dovecot), Bind permet la résolution des noms de domaine au vps. Postfix au routage et l'envoie des emails et Dovecot pour la récupération des emails en IMAP
+- Accès SSH à l’infrastructure, permet d'accéder grâce aux clés SSH propre à chaque PC d'accéder à la console du vps et d'être reconnu comme autorisé pour accéder au terminal
 
 ### Étapes de redémarrage (manuelles à ce jour)
 
