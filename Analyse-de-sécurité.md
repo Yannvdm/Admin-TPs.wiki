@@ -87,7 +87,7 @@ REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service m
 
 ---
 
-# 🔍 Détection, Réaction et Récupération
+# Détection, Réaction et Récupération
 
 ## 1. Détection
 
@@ -143,14 +143,14 @@ Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un inc
 
 
 
-### 🔧 Ressources critiques
+### Ressources critiques
 
 - Serveur web (Nginx)
 - Base de données (MariaDB)
 - Services DNS et mail (Bind, Postfix, Dovecot)
 - Accès SSH à l’infrastructure
 
-### 🧭 Étapes de redémarrage (manuelles à ce jour)
+### Étapes de redémarrage (manuelles à ce jour)
 
 1. Création d’un nouveau VPS
 2. Réinstallation du système (Ubuntu + paquets de base)
@@ -159,7 +159,7 @@ Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un inc
 5. Vérification de bon fonctionnement (ping, services, ports)
 6. Réexposition DNS/mail si nécessaire
 
-### 👥 Répartition des rôles
+### Répartition des rôles
 
 - Tous les membres de l’équipe doivent être capables de :
   - Accéder au VPS
@@ -179,7 +179,7 @@ Le **Plan de Reprise d’Activité (PRA)** vise à limiter l’impact d’un inc
 
 ---
 
-# 🔄 Amélioration continue
+# Amélioration continue
 
 ## 1. Veille technologique
 
@@ -229,7 +229,7 @@ Pour pouvoir réagir, il faut d’abord savoir qu’une attaque est en cours.
 
 ---
 
-# ⚠️ Risques résiduels
+# Risques résiduels
 
 Malgré la mise en place de nombreuses contre-mesures, certains risques restent présents. Ces **risques résiduels** sont ceux pour lesquels nous **n'avons pas pu appliquer la contre-mesure prévue**, principalement pour des raisons de **temps**, de **complexité** ou de **ressources** limitées dans le cadre des TPs.
 
