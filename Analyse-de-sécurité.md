@@ -84,6 +84,103 @@ REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service m
 > - **Faible** : surveiller et réévaluer périodiquement.
 
 ---
+## Explications plus detaillée:
+
+## NGINX/PHP
+
+### **CT1 : MITM/XSS/SSL Bruteforce**
+
+**Menaces** :
+
+- **MITM** (Man-in-the-middle) : Interception des données via chiffrement faible
+- **XSS** : Injection de scripts malveillants volant sessions/utilisateurs
+- **Bruteforce SSL** : Cassage des clés via versions obsolètes (SSLv3)
+
+**Contre-mesures** :
+
+- Mise à jour TLS 1.3 + désactivation anciens protocoles
+- Renouvellement certificats avec autorités reconnues (Let's Encrypt)
+- Implémentation HSTS pour forcer HTTPS
+- Configuration CSP (Content Security Policy) contre XSS
+
+---
+
+## Base de Données
+
+### **CT3 : Accès non autorisé**
+
+**Menaces** :
+
+- Exploitation credentials faibles/par défaut
+- Exfiltration données via port exposé (1433/3306)
+
+**Contre-mesures** :
+
+- Restriction d'accès par IP via firewall (ACL réseau)
+- Mise en place de l'authentification forte (2FA/MFA)
+- Chiffrement TLS pour les connexions BDD
+
+---
+
+## Mail/DNS
+
+### **CT4 : Open Relay/Phishing**
+
+**Menaces** :
+
+- Utilisation du serveur SMTP pour spam/phishing
+- Détournement de domaines via spoofing
+
+**Contre-mesures** :
+
+- Configuration Postfix avec `smtpd_relay_restrictions`
+- Implémentation SPF/DKIM/DMARC
+- Filtrage RBL (Realtime Blackhole List)
+
+
+### **CT5 : Amplification DDoS**
+
+**Menaces** :
+
+- Détournement DNS pour attaques réflexion
+- Usurpation DNS via transfert de zone non sécurisé
+
+**Contre-mesures** :
+
+- Restriction transferts de zone (allow-transfer)
+- Activation DNSSEC pour intégrité des records
+- Limitation requêtes récursives (ACL BIND)
+
+---
+
+## Infrastructure/Accès
+
+### **VPS1 : Exploitation CVE**
+
+**Menaces** :
+
+- Prise de contrôle via vulnérabilités non patchées
+- Évasion de conteneurs Docker
+
+**Contre-mesures** :
+
+- Mise à jour automatique noyau/paquets
+- Durcissement Docker (--cap-drop, read-only)
+- Isolation réseau via namespaces
+
+
+### **CT6 : Bruteforce SSH**
+
+**Menaces** :
+
+- Attaques dictionnaire sur port 22
+- Compromission via clés faibles
+
+**Contre-mesures** :
+
+- Désactivation authentification par mot de passe
+- Utilisation port SSH non standard (>1024)
+- Configuration Fail2ban avec seuil agressif
 
 ---
 
