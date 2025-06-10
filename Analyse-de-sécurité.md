@@ -353,18 +353,6 @@ Ces révisions permettent :
 
 ---
 
-
-### 1. Détection
-
-Pour pouvoir réagir, il faut d’abord savoir qu’une attaque est en cours.
-
-- Mise en place d’outils de surveillance (ex : Uptime Kuma, fail2ban, auditd)
-- Analyse des logs système, Apache/Nginx, mail, etc.
-- Systèmes de détection/prévention d'intrusion (IDS/IPS)
-- Alertes configurées (ex : notification mail ou webhook en cas d'anomalie)
-
----
-
 # Risques résiduels
 
 Malgré la mise en place de nombreuses contre-mesures, certains risques restent présents. Ces **risques résiduels** sont ceux pour lesquels nous **n'avons pas pu appliquer la contre-mesure prévue**, principalement pour des raisons de **temps**, de **complexité** ou de **ressources** limitées dans le cadre des TPs.
