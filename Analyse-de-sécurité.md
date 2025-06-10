@@ -84,7 +84,7 @@ REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service m
 > - **Faible** : surveiller et réévaluer périodiquement.
 
 ---
-## Explications plus detaillée:
+## Explications plus detaillées :
 
 ## NGINX/PHP
 
