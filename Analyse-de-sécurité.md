@@ -188,28 +188,66 @@ REP | Aucune surveillance réputation IP/domaine | Blacklist, perte de service m
 
 ## 1. Détection
 
-Pour pouvoir réagir, il faut d’abord savoir qu’une attaque est en cours.
+### **Outils de surveillance**
 
-- Mise en place d’outils de surveillance (`Uptime Kuma`, `fail2ban`, `auditd`)
-- Analyse des logs système, Nginx, mail, etc.
-- Systèmes de détection/prévention d'intrusion (IDS/IPS)
-- Alertes configurées (notification par mail ou webhook en cas d'anomalie)
+- **`Uptime Kuma`** : Surveille la disponibilité des services (HTTP/ICMP/TCP)
+- **`fail2ban`** : Détecte les tentatives de connexion SSH/SMTP/FTP abusives
+- **`auditd`** : Trace les modifications critiques (fichiers système, droits sudo)
+
+
+### **Analyse des logs**
+
+| Logs | Points de vigilance |
+| :-- | :-- |
+| **Nginx** | Codes HTTP 4xx/5xx répétés, user-agents suspects |
+| **Mail** | Volume SMTP anormal, erreurs d'authentification |
+| **Système** | Création de comptes, modifications de crontab |
+
+### **IDS/IPS**
+
+- **Sur réseau** : `Suricata` (attaques L7) ou `Snort` (signatures custom)
+- **Sur hôte** : `Wazuh` pour détection rootkits/backdoors
+
+
+### **Alertes**
+
+- **Seuils** : >5 auth SSH échouées/2min, >10 erreurs 500/min
+- **Canaux** :
+    - Notifications Telegram/Slack via webhooks
+    - SMS d'urgence (OVH API ou Twilio)
 
 ---
 
 ## 2. Réaction
 
-Une fois l’attaque détectée :
+### **Analyse rapide**
 
-- Analyse rapide : quel service est touché, quelle est la nature de l’attaque ?
-- Mobilisation des personnes compétentes (admin, techniciens, décisionnaires)
-- Isolation des systèmes touchés pour limiter les dégâts
-- Réactions immédiates : bloquer une IP, couper un service compromis
+1. **Cartographie** : Identifier l'origine (logs/firewall)
+2. **Impact** : Données exposées ? Services affectés ?
+3. **Vecteur** : Exploit technique ? Credentials volés ?
 
-**Objectif** : stopper l’attaque et éviter qu’elle ne s’étende.
+### **Mobilisation**
+
+| Rôle | Actions |
+| :-- | :-- |
+| **Admin** | Isolation machines, collecte preuves |
+| **Tech** | Correctifs urgents, restauration backup |
+| **Juridique** | Notification CNIL/partenaires si données fuites |
+
+### **Isolation**
+
+- **Réseau** : `iptables -A INPUT -s IP_ATTAQUANT -j DROP`
+- **VM/Conteneurs** : Suspension via hyperviseur (`virsh suspend`)
+- **Comptes** : Révoquer les tokens/clés compromis
+
+
+### **Actions immédiates**
+
+- **Bloquer les accès** : Blacklist IP sur Cloudflare/OVH
+- **Mitiger** : Désactiver les plugins/modules vulnérables
+- **Communiquer** : Message de maintenance aux utilisateurs
 
 ---
-
 ## 3. Récupération
 
 Une fois l’incident maîtrisé (par exemple une attaque stoppée ou une panne résolue), il faut remettre l’infrastructure dans un état stable et fonctionnel. Dans notre cas, le processus de récupération serait **principalement manuel**, car aucune automatisation complète n’a encore été mise en place.
